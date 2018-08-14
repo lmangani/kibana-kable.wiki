@@ -30,3 +30,14 @@ curl -XPOST \
 localhost:5601/api/timelion/run \
 -d '{"sheet":[".es(*).label(all)"],"time":{"from":"now-15m","interval":"auto","mode":"quick","timezone":"Europe/Berlin","to":"now"}}'
 ```
+
+### Kable via Timelion
+#### `/api/timelion/run`
+```
+curl -XPOST \
+-H "Content-Type: application/json" \
+-H "Accept: application/json, text/plain, */*" \
+-H "kbn-xsrf: anything" -H "Connection: keep-alive" \
+localhost:5601/api/timelion/run \
+-d '{"sheet":[".kable(expression='.index(_all).timeseries(field=@timestamp,interval=5m)')"],"time":{"from":"now-15m","interval":"auto","mode":"quick","timezone":"Europe/Berlin","to":"now"}}'
+```
